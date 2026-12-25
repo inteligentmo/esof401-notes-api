@@ -13,7 +13,6 @@ permissions:
 jobs:
   build-test-package:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,7 +28,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run automated tests (Test stage)
-       run: python -m pytest -v
+        run: PYTHONPATH=. python -m pytest -v
 
       - name: Log in to GitHub Container Registry
         if: github.event_name == 'push'
